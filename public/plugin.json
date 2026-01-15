@@ -1,0 +1,53 @@
+{
+  "$schema": "node_modules/@ztools-center/ztools-api-types/resource/ztools.schema.json",
+  "name": "HtmlToMarkdown",
+  "description": "一个功能强大、简单易用的HTML到Markdown转换工具，支持URL转换、批量处理和自定义规则。",
+  "author": "thinkw",
+  "version": "1.0.0",
+  "main": "index.html",
+  "preload": "preload/services.js",
+  "logo": "logo.png",
+  "development": {
+    "main": "http://localhost:5173"
+  },
+ "features": [
+    {
+      "code": "main",
+      "explain": "HTML转Markdown工具",
+      "cmds": ["HTML转Markdown", "HtmlToMarkdown"]
+    },
+    {
+      "code": "urlConvert",
+      "explain": "从URL获取HTML并转换为Markdown",
+      "cmds": [
+        {
+          "type": "regex",
+          "match": "/^(?:(http|https):\\/\\/)?((?:[\\w-]+\\.)+[a-z0-9]+)((?:\/[^\/?#]*)+)?(\\?[^#]+)?(#.+)?$/i",
+          "label": "URL转Markdown"
+        }
+      ]
+    },
+    {
+      "code": "batchConvert",
+      "explain": "批量转换HTML为Markdown",
+      "cmds": ["批量转换"]
+    },
+    {
+      "code": "fileConvert",
+      "explain": "从文件读取HTML并转换为Markdown",
+      "cmds": [
+        {
+          "type": "files",
+          "fileType": "file",
+          "accept": [
+            {
+              "extensions": ["html", "htm"],
+              "name": "HTML文件"
+            }
+          ],
+          "label": "文件转Markdown"
+        }
+      ]
+    }
+  ]
+}
